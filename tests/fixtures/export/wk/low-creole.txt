@@ -1,0 +1,39 @@
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orgef3f97b">1. Top</a></li>
+</ul>
+</div>
+</div>
+= Top
+
+&ldquo;Quoted&rdquo; text &ndash; with dashes&hellip; and a note.
+== Low one
+
+Text.
+=== Low two
+
+==== Low three
+
+  -Low four     :tag:
+
+    Deep text.
+    
+    * item
+== Unnumbered
+
+=== U two
+
+==== U three
+
+  *U four
+<div id="footnotes">
+<h2 class="footnotes">Footnotes: </h2>
+<div id="text-footnotes">
+
+<div class="footdef"><sup><a id="fn.1" class="footnum" href="#fnr.1" role="doc-backlink">1</a></sup> <div class="footpara" role="doc-footnote">Note.</div></div>
+
+
+</div>
+</div>

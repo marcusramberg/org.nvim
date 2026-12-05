@@ -1,8 +1,7 @@
 screen 80x24
 |{1:#+TITLE:} {2:Hello}|
 |              {3:╭────────────────────}{4: Org Export }{3:────────────────────╮}|
-|{5:* A}           {3:│}{6:  }{7:v}{6:  Visible only                              }{8:off}{6:  }{3:│}|
-|{9:              }{3:│}{6:  }{7:f}{6:  Force publishing                          }{8:off}{6:  }{3:│}|
+|{5:* A}           {3:│}{6:  }{7:f}{6:  Force publishing                          }{8:off}{6:  }{3:│}|
 |{9:              }{3:│}{6:  }{7:a}{6:  Async export                              }{8:off}{6:  }{3:│}|
 |{9:              }{3:│}{6: }{10:Export}{6:                                             }{3:│}|
 |{9:              }{3:│}{6:  }{7:c}{6:  Export to iCalendar                         }{11:›}{6:  }{3:│}|
@@ -16,6 +15,7 @@ screen 80x24
 |{9:              }{3:│}{6:  }{7:o}{6:  Export to ODT                               }{11:›}{6:  }{3:│}|
 |{9:              }{3:│}{6:  }{7:d}{6:  Export to DOCX (pandoc)                     }{11:›}{6:  }{3:│}|
 |{9:              }{3:│}{6:  }{7:R}{6:  Export to reveal.js HTML Presentation       }{11:›}{6:  }{3:│}|
+|{9:              }{3:│}{6:  }{7:w}{6:  Export to Wiki                              }{11:›}{6:  }{3:│}|
 |{9:              }{3:│}{6:  }{7:t}{6:  Export to Plain Text                        }{11:›}{6:  }{3:│}|
 |{9:              }{3:│}{6:  }{7:P}{6:  Publish                                     }{11:›}{6:  }{3:│}|
 |{9:              }{3:│}{6:  }{7:p}{6:  Other format via pandoc                        }{3:│}|

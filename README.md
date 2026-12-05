@@ -309,7 +309,7 @@ deadlines.
 `<leader>oe` opens the export dispatcher: HTML, LaTeX, Beamer, KOMA
 letter, man page, Markdown, ASCII, Org, iCalendar, ODT and Texinfo are
 ports of Emacs's back-ends, reveal.js presentations come from a port of
-ox-reveal, pandoc handles DOCX and EPUB, and `:Org preview` shows a live
+ox-reveal, DokuWiki and Creole pages from a port of ox-wk, pandoc handles DOCX and EPUB, and `:Org preview` shows a live
 HTML preview.
 
 ![Exporting an Org file to a Markdown buffer](https://raw.githubusercontent.com/xheisenbugx/org.nvim/media/export-md.gif)

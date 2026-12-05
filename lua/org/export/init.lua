@@ -56,6 +56,7 @@ M.FORMATS = {
   ["koma-pdf"] = { "koma-letter", "tex", pdf = true },
   man = { "man", "man" },
   reveal = { "reveal", "html" },
+  wk = { "wk", "txt" },
   ["man-pdf"] = { "man", "man", man_pdf = true },
 }
 
@@ -104,6 +105,7 @@ FILETYPES.texinfo = "texinfo"
 FILETYPES["koma-letter"] = "tex"
 FILETYPES.man = "nroff"
 FILETYPES.reveal = "html"
+FILETYPES.wk = "text"
 
 local function cfg()
   return require("org.config").opts.export or {}

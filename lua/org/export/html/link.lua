@@ -110,6 +110,7 @@ local function link_org_as_html(raw, info)
   end
   return raw
 end
+M.link_org_as_html = link_org_as_html
 
 local function url_encode(s)
   return (s:gsub("[^%w%-%._~:/%?#%[%]@!%$&'%(%)%*%+,;=%%]", function(c)

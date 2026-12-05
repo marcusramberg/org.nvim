@@ -1278,6 +1278,14 @@
 ---(`org-md-link-org-files-as-md`) (default: `true`)
 ---@field link_org_files_as_md? boolean
 
+---Wiki back-end options (ox-wk).
+---@class org.Config.Export.Wk
+---(`ox-wk-style`) (default: `"doku"`)
+---@field style? "doku"|"creole"
+---What `=verbatim=` becomes in the doku style (`ox-wk-org-verbatim`).
+---(default: `"monospace"`)
+---@field org_verbatim? "monospace"|"verbatim"
+
 ---Org back-end options (ox-org).
 ---@class org.Config.Export.Org
 ---(`org-org-with-special-rows`) (default: `true`)
@@ -1821,6 +1829,7 @@
 ---@field koma_letter? org.Config.Export.KomaLetter
 ---@field man? org.Config.Export.Man
 ---@field md? org.Config.Export.Md
+---@field wk? org.Config.Export.Wk
 ---@field org? org.Config.Export.Org
 ---@field beamer? org.Config.Export.Beamer
 ---@field reveal? org.Config.Export.Reveal

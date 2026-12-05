@@ -72,6 +72,7 @@ CONTENTS                                                        *org-contents*
         ASCII ................................... |org-export-ascii|
         Beamer .................................. |org-export-beamer|
         reveal.js ............................... |org-export-reveal|
+        DokuWiki and Creole ..................... |org-export-wk|
         Texinfo ................................. |org-export-texinfo|
         ODT ..................................... |org-export-odt|
         KOMA-Script letters ..................... |org-export-koma-letter|
@@ -5635,6 +5636,7 @@ letters and man pages matches Emacs.
   O O / O o / O v    Org buffer / file / file and open
   R R / R B / R S    reveal.js file / file and open / the subtree at the
                      cursor to file (|org-export-reveal|)
+  w W / w w / w o    Wiki buffer / file / file and open (|org-export-wk|)
   o o / o O          ODT file / ODT and open
   d d                DOCX (pandoc)
   t A / t a          ASCII buffer / file
@@ -5725,7 +5727,7 @@ md, ascii, utf8, texinfo) are the Emacs org-export-region-to-* aliases.
 
 `:Org export {format} [subtree] [body] [visible] [buffer] [open] [async]` where
 format is html, md, gfm, ascii (or txt), latin1, utf8, latex, pdf, beamer,
-beamer-pdf, reveal, org, ics, odt, texinfo (or texi), info, koma-letter (or
+beamer-pdf, reveal, wk, org, ics, odt, texinfo (or texi), info, koma-letter (or
 koma), koma-pdf, man, man-pdf or a pandoc format (docx, rst, epub, ...).
 `:Org publish [project|file|current|all] [force]` publishes projects
 (|org-publish|). Lua: `require("org.export").export(format, opts)` returns
@@ -6016,6 +6018,7 @@ Org           ox-org: the buffer after macro expansion, #+INCLUDE and
 iCalendar     |org-export-icalendar|
 Beamer        |org-export-beamer|
 reveal.js     |org-export-reveal|
+Wiki          |org-export-wk|
 Texinfo       |org-export-texinfo|
 ODT           |org-export-odt|
 KOMA letter   |org-export-koma-letter|
@@ -6291,6 +6294,33 @@ Differences from ox-reveal:
 - The reveal.js version found under `root` is forgotten after the export,
   and the external plugins of reveal.js 3 load in the order of their
   names.
+
+DokuWiki and Creole ~                                          *org-export-wk*
+`:Org export wk` (dispatcher `w W` buffer, `w w` file, `w o` file and open)
+writes FILE.txt in DokuWiki markup, or in Wiki Creole with
+`export.wk.style = "creole"`. It is a port of ox-wk
+(github.com/w-vi/ox-wk.el), which is derived from the HTML back-end: the
+output is ox-wk's, and what ox-wk has no markup for is written as HTML (the
+table of contents, footnotes, sub- and superscripts, center and special
+blocks, targets). `toc:nil` in #+OPTIONS leaves the HTML table of contents
+out.
+
+Headlines are `====== Title ======` down to `== Title ==` (Creole: `=` to
+`======`), deeper ones and those more than three levels below `H:` list
+items. Lists are indented `*` and `-` items (Creole: `**`, `##`), links
+`[[target|description]]`, images `{{file|caption}}`, tables `^ head^` and
+`|cell|` rows, src and example blocks `<code lang>` (Creole: `{{{ }}}`),
+~code~ `<code>` and =verbatim= `''monospace''`, or `%% nowiki %%` with
+`export.wk.org_verbatim = "verbatim"`. As in ox-wk, `*`, `_`, a backquote
+and `\` in text get a backslash before them, table cells are not padded,
+footnote references are dropped and a link to a headline is
+"#See section 1.2". `:[range]Org convert_region wk` is
+ox-wk-convert-region-to-wk.
+
+Differences from ox-wk:
+- A checkbox is written (`[X]`, `[ ]`, `[-]`): ox-wk means to and drops it.
+- An empty table cell is empty in Creole (ox-wk writes "nil").
+- The file is UTF-8: there is no ox-wk-coding-system.
 
 KOMA-Script letters ~                                 *org-export-koma-letter*
 `:Org export koma-letter` (dispatcher `k L` buffer, `k l` file, `k p` PDF,

@@ -96,6 +96,32 @@ return {
     },
   },
   {
+    name = "the dispatcher exports DokuWiki markup",
+    files = { ["trip.org"] = notes },
+    open = "trip.org",
+    steps = {
+      { key = "{{org.export}}w", expect = { screen = { "To temporary buffer", "To file and open" } } },
+      { key = "w", expect = { screen = "Exported to" } },
+      {
+        expect = {
+          file = {
+            "trip.txt",
+            lines = {
+              "====== Packing ======",
+              "",
+              "Bring a **warm** coat.",
+              "  * passport",
+              "  * tickets",
+              "====== Budget ======",
+              "",
+              "About 300 euros.",
+            },
+          },
+        },
+      },
+    },
+  },
+  {
     name = "Org export md writes Markdown",
     files = { ["trip.org"] = notes },
     open = "trip.org",

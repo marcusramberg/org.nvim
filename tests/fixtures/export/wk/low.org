@@ -1,0 +1,22 @@
+#+TITLE: Low level headlines
+#+OPTIONS: H:1 ':t
+
+* Top
+"Quoted" text -- with dashes... and a note[fn:1].
+** Low one
+Text.
+*** Low two
+**** Low three
+***** Low four                                                        :tag:
+Deep text.
+
+- item
+** Unnumbered
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+*** U two
+**** U three
+***** U four
+
+[fn:1] Note.

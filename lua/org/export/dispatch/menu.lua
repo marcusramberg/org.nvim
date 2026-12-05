@@ -180,6 +180,15 @@ local function dispatcher_items(state)
       },
     },
     {
+      key = "w",
+      label = "Export to Wiki",
+      items = {
+        { key = "W", label = "To temporary buffer", value = { fmt = "wk", to_buffer = true } },
+        { key = "w", label = "To file", value = { fmt = "wk" } },
+        { key = "o", label = "To file and open", value = { fmt = "wk", open = true } },
+      },
+    },
+    {
       key = "t",
       label = "Export to Plain Text",
       items = {

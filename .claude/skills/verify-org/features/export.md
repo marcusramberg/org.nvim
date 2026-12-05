@@ -2,10 +2,10 @@
 area: export
 recipe: scripts/verify/recipes/export.lua
 keys: org.export
-modules: lua/org/export/init.lua, lua/org/export/dispatch, lua/org/export/ascii.lua, lua/org/export/html.lua, lua/org/export/markdown.lua, lua/org/export/reveal.lua
-specs: tests/spec/export_spec.lua, tests/spec/export_reveal_spec.lua, tests/spec/export_dispatch_emacs_spec.lua, tests/spec/export_ascii_spec.lua, tests/spec/emacs_export_parity_spec.lua
-doc: org-export, org-export-backends, org-export-ascii, org-export-reveal, org-export-settings
-emacs: ox.el, ox-ascii.el, ox-html.el, ox-md.el, ox-reveal.el (github.com/yjwen/org-reveal)
+modules: lua/org/export/init.lua, lua/org/export/dispatch, lua/org/export/ascii.lua, lua/org/export/html.lua, lua/org/export/markdown.lua, lua/org/export/reveal.lua, lua/org/export/wk.lua
+specs: tests/spec/export_spec.lua, tests/spec/export_reveal_spec.lua, tests/spec/export_wk_spec.lua, tests/spec/export_dispatch_emacs_spec.lua, tests/spec/export_ascii_spec.lua, tests/spec/emacs_export_parity_spec.lua
+doc: org-export, org-export-backends, org-export-ascii, org-export-reveal, org-export-wk, org-export-settings
+emacs: ox.el, ox-ascii.el, ox-html.el, ox-md.el, ox-reveal.el (github.com/yjwen/org-reveal), ox-wk.el (github.com/w-vi/ox-wk.el)
 ---
 
 # Export
@@ -32,6 +32,7 @@ back-end that opens its submenu. Or `:Org export {format} [subtree]
 | `m` | `M  To temporary buffer`, `m  To file`, `o  To file and open`, `G` / `g` GFM |
 | `R` then `R` | `trip.html` as a reveal.js presentation: `<section id="sec-title-slide">`, a `<section id="slide-org…">` per heading, `<script src="./reveal.js/js/reveal.js">` (`B` also opens it in the browser) |
 | on "* Budget": `R` then `S` | `trip.html` with that subtree only, its heading a slide, no title slide |
+| `w` then `w` | `trip.txt` in DokuWiki markup: `====== Packing ======`, `  * passport` (`W` is the buffer, `o` file and open) |
 | `s` in the menu | "Export scope" goes from `buffer` to `subtree` |
 | `<Space>` in the menu | scrolled to the end: `&  Export stack`, `#  Insert default export template`, footer `↑ DEL more` |
 | `:Org export md` | `trip.md`, no menu |

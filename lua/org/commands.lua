@@ -255,6 +255,7 @@ function M.complete(arglead, cmdline)
       "beamer",
       "beamer-pdf",
       "reveal",
+      "wk",
       "org",
       "ics",
       "texinfo",

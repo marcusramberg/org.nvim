@@ -348,6 +348,13 @@ local defaults = {
       footnotes_section = "%s%s", -- org-md-footnotes-section
       link_org_files_as_md = true, -- org-md-link-org-files-as-md
     },
+    --- DokuWiki and Creole markup (`:Org export wk`), a port of ox-wk.
+    wk = {
+      style = "doku", -- ox-wk-style ("doku" or "creole")
+      --- What =verbatim= becomes in the doku style: "monospace" (''text'')
+      --- or "verbatim" (%% text %%) (ox-wk-org-verbatim).
+      org_verbatim = "monospace",
+    },
     org = {
       with_special_rows = true, -- org-org-with-special-rows
       --- org-org-htmlized-css-url: stylesheet linked instead of the embedded
